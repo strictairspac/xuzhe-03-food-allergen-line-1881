@@ -23,7 +23,11 @@ function toggle(id: string) {
   excluded.value = excluded.value.includes(id) ? excluded.value.filter(value => value !== id) : [...excluded.value, id]
 }
 function submit() {
-  const selected = app.state.items.filter(item => !excluded.value.includes(item.id)).map(item => item.id)
+  const scope = String(values.value.line)
+  const selected = app.state.items
+    .filter(item => !excluded.value.includes(item.id) && (scope === '双线' || String(item.values.line) === scope))
+    .map(item => item.id)
+  if (!selected.length) { error.value = '当前复核范围内没有勾选任何记录。'; return }
   error.value = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
 }
 </script>

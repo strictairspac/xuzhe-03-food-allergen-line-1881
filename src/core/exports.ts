@@ -2,7 +2,14 @@ import type { Handoff, Snapshot } from './types'
 import { meta } from './workspace'
 
 export function exportHandoff(run: Snapshot, handoff?: Handoff) {
-  const text = JSON.stringify({ workspace: meta.title, run, handoff: handoff ?? null }, null, 2)
+  const frozen = handoff?.frozen
+  const payload = {
+    workspace: meta.title,
+    run: frozen ? { id: run.id, at: handoff!.at, scenario: frozen.scenario, parameters: frozen.parameters, inputs: frozen.inputs } : run,
+    result: frozen?.result ?? run.result,
+    handoff: handoff ?? null,
+  }
+  const text = JSON.stringify(payload, null, 2)
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
   const anchor = Object.assign(document.createElement('a'), {
     href: url,

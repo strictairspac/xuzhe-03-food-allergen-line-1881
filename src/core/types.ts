@@ -11,6 +11,8 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
-export type Handoff = { runId: string; at: string; note: string }
+export type Basis = { line: string; order: number; step: string; items: string[] }
+export type ResultFootprint = { fingerprint: string; traceDepth: Record<string, number> }
+export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result; footprint?: ResultFootprint; stale?: string }
+export type Handoff = { runId: string; at: string; note: string; frozen?: { scenario: string; parameters: Parameters; inputs: string[]; result: Result } }
 export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
